@@ -163,65 +163,75 @@ emailInput.addEventListener("input", handleEmailInput);
 subscribeForm.addEventListener("submit", handleSubscribe);
 
 
-// 탭 요소 선택
-const tabs = document.querySelectorAll(".tab");
-const panels = document.querySelectorAll(".panel");
+// 탭 그룹마다 독립적으로 선택 상태와 패널을 관리합니다.
+function initializeTabs(tabList) {
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
 
+    function selectTab(selectedTab, moveFocus = false) {
+        tabs.forEach(function (tab) {
+            const selected = tab === selectedTab;
+            const panel = document.getElementById(tab.getAttribute("aria-controls"));
+            tab.classList.toggle("is-active", selected);
+            tab.setAttribute("aria-selected", String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            panel.classList.toggle("is-active", selected);
+            panel.hidden = !selected;
+        });
+        if (moveFocus) selectedTab.focus();
+    }
 
-// 기존 탭과 패널 상태 초기화
-function resetTabsAndPanels() {
-    tabs.forEach(function (tab) {
-        tab.classList.remove("is-active");
-        tab.setAttribute("aria-selected", "false");
-        tab.tabIndex = -1;
+    tabList.addEventListener("click", function (event) {
+        const tab = event.target.closest('[role="tab"]');
+        if (tabs.includes(tab)) selectTab(tab);
     });
 
-    panels.forEach(function (panel) {
-        panel.classList.remove("is-active");
-        panel.hidden = true;
-    });
-}
-
-
-// 클릭한 탭 활성화
-function activateTab(clickedTab) {
-    const targetSelector = clickedTab.dataset.target;
-    const targetPanel = document.querySelector(targetSelector);
-
-    clickedTab.classList.add("is-active");
-    clickedTab.setAttribute("aria-selected", "true");
-    clickedTab.tabIndex = 0;
-
-    targetPanel.classList.add("is-active");
-    targetPanel.hidden = false;
-}
-
-
-// 탭 click 이벤트
-function handleTabClick(event) {
-    resetTabsAndPanels();
-    activateTab(event.currentTarget);
-}
-
-
-// 각 탭에 click 이벤트 연결
-tabs.forEach(function (tab) {
-    tab.addEventListener("click", handleTabClick);
-    tab.addEventListener("keydown", function (event) {
-        const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
-        if (!keys.includes(event.key)) return;
+    tabList.addEventListener("keydown", function (event) {
+        const tab = event.target.closest('[role="tab"]');
+        if (!tabs.includes(tab)) return;
+        const index = tabs.indexOf(tab);
+        const destinations = {
+            ArrowRight: (index + 1) % tabs.length,
+            ArrowLeft: (index + tabs.length - 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1
+        };
+        if (!(event.key in destinations)) return;
         event.preventDefault();
-        let index = Array.from(tabs).indexOf(tab);
-        if (event.key === "Home") index = 0;
-        if (event.key === "End") index = tabs.length - 1;
-        if (event.key === "ArrowRight") index = (index + 1) % tabs.length;
-        if (event.key === "ArrowLeft") index = (index + tabs.length - 1) % tabs.length;
-        resetTabsAndPanels();
-        activateTab(tabs[index]);
-        tabs[index].focus();
+        selectTab(tabs[destinations[event.key]], true);
     });
 
-});
+    selectTab(tabs.find(function (tab) {
+        return tab.getAttribute("aria-selected") === "true";
+    }) || tabs[0]);
+}
+
+document.querySelectorAll("[data-tabs]").forEach(initializeTabs);
+
+// 네이티브 details/summary를 공통 아코디언으로 생성합니다.
+function createAccordion(title, content) {
+    const accordion = document.createElement("details");
+    accordion.className = "ui-accordion";
+    const summary = document.createElement("summary");
+    summary.className = "ui-accordion__trigger";
+    const label = document.createElement("span");
+    label.textContent = title;
+    const state = document.createElement("span");
+    state.className = "ui-accordion__state";
+    const body = document.createElement("div");
+    body.className = "ui-accordion__body";
+    body.append(...content);
+    summary.append(label, state);
+    accordion.append(summary, body);
+
+    function updateState() {
+        state.textContent = accordion.open ? "접기" : "펼치기";
+    }
+
+    accordion.addEventListener("toggle", updateState);
+    updateState();
+    return accordion;
+}
+
 // 7주차 유학 준비 사용자 흐름
 
 const planStart = document.querySelector("#planStart");
@@ -1283,10 +1293,10 @@ function renderSavedPlans() {
                     : "어학시험 목표: 미설정";
 
 
-            const details = document.createElement("details");
-            const summary = document.createElement("summary");
-            summary.textContent = "플랜 상세 보기";
-            details.append(summary, course, date, completed, language);
+            const details = createAccordion(
+                title.textContent + " 상세 정보",
+                [course, date, completed, language]
+            );
 
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
@@ -1748,4 +1758,5 @@ function closeMenuOnEscape(event) {
         menuToggle.focus();
     }
 }
+
 

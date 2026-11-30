@@ -858,3 +858,66 @@ input[type="radio"]{
   margin: 0 0 8px;
   font-size: 1rem;
 }
+
+
+
+/* 12주차 재사용 UI 컴포넌트 */
+:root{
+  --component-accent: #244f94;
+  --component-surface: #ffffff;
+  --component-soft: #eef4fb;
+  --component-border: #b5c4d8;
+  --component-ink: #26374f;
+  --component-radius: 10px;
+  --component-space: 12px;
+}
+
+.ui-tabs [role="tab"],
+.ui-accordion__trigger{
+  min-height: 48px;
+  border-radius: var(--component-radius);
+  color: var(--component-ink);
+  background-color: var(--component-surface);
+}
+
+.ui-tabs [role="tab"][aria-selected="true"]{
+  color: #ffffff;
+  background-color: var(--component-accent);
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+.ui-tabs [role="tab"]:focus-visible,
+.ui-accordion__trigger:focus-visible{
+  outline: 3px solid #172f57;
+  outline-offset: 4px;
+}
+
+.ui-accordion{
+  border: 1px solid var(--component-border);
+  border-radius: var(--component-radius);
+}
+
+.ui-accordion__trigger{
+  padding: var(--component-space);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.ui-accordion__state{
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--component-accent);
+  font-size: .85em;
+}
+
+.ui-accordion[open] > .ui-accordion__trigger{
+  background-color: var(--component-soft);
+  border-bottom: 1px solid var(--component-border);
+}
+
+.ui-accordion__body{
+  padding: var(--component-space);
+  overflow-wrap: anywhere;
+}

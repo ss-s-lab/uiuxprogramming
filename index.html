@@ -78,7 +78,7 @@
 <section id="features">
   <h2>주요 기능</h2>
 
-  <div class="tabs" role="tablist" aria-label="유학 준비 정보 선택">
+  <div class="tabs ui-tabs" data-tabs role="tablist" aria-label="유학 준비 정보 선택">
 
     <button
       id="tab-schedule"
@@ -118,7 +118,7 @@
   <div
     id="panel-schedule"
     class="panel is-active"
-    role="tabpanel"
+    role="tabpanel" tabindex="0"
     aria-labelledby="tab-schedule">
 
     <h3>맞춤 준비 일정</h3>
@@ -131,7 +131,7 @@
   <div
     id="panel-language"
     class="panel"
-    role="tabpanel"
+    role="tabpanel" tabindex="0"
     aria-labelledby="tab-language"
     hidden>
 
@@ -145,7 +145,7 @@
   <div
     id="panel-document"
     class="panel"
-    role="tabpanel"
+    role="tabpanel" tabindex="0"
     aria-labelledby="tab-document"
     hidden>
 
@@ -614,4 +614,5 @@
 </body>
 
 </html>
+
 
