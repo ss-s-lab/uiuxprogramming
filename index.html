@@ -178,6 +178,12 @@
     플랜 만들기 시작
   </button>
 
+  <div class="draft-notice">
+    <p id="draft-status" role="status" aria-live="polite"></p>
+    <button id="draft-discard" type="button" aria-describedby="draft-reset-help" hidden>처음부터 입력하기</button>
+    <p id="draft-reset-help" class="draft-reset-help">처음부터 입력하면 작성 중인 내용만 초기화됩니다. 저장한 플랜은 유지됩니다.</p>
+  </div>
+
   <div id="planFlow" hidden>
 
     <p id="planProgress" aria-live="polite">
@@ -614,5 +620,6 @@
 </body>
 
 </html>
+
 
 
