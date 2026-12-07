@@ -1,3 +1,7 @@
+// 13주차 초안 상태. 화면 초기화가 끝난 뒤 보관을 시작합니다.
+let draftReady = false;
+let draftCompleted = false;
+
 const serviceName = "StudyPath";
 let isSubscribed = false;
 let submitCount = 0;
@@ -274,6 +278,7 @@ function showPlanStep(step) {
     const heading = document.querySelector('.plan-step[data-step="' + step + '"] h3');
     heading.tabIndex = -1;
     heading.focus();
+    if (draftReady && !draftCompleted) saveDraft();
 }
 
 
@@ -833,6 +838,10 @@ function setStudyPlanSubmitState(
         String(loading)
     );
 
+    draftDiscard.disabled = loading;
+    document.querySelectorAll("#planFlow input, #planFlow select").forEach(function (input) {
+        input.disabled = loading;
+    });
     studyPlanSave.disabled = loading;
     planRestart.disabled = loading;
     planBack4.disabled = loading;
@@ -896,12 +905,13 @@ function waitStudyPlan(
 
 // 저장된 플랜
 
-let savedPlans =
-    JSON.parse(
-        localStorage.getItem(
-            "studyPathSavedPlans"
-        ) || "[]"
-    );
+let savedPlans = [];
+try {
+    const storedPlans = JSON.parse(localStorage.getItem("studyPathSavedPlans") || "[]");
+    savedPlans = Array.isArray(storedPlans) ? storedPlans : [];
+} catch {
+    // 초안 복구는 완료 목록의 읽기 실패와 독립적으로 진행합니다.
+}
 
 
 function getCompletedItems() {
@@ -1315,6 +1325,7 @@ function renderSavedPlans() {
 
                 if (editingPlan === plan) {
                     editingPlan = null;
+                    saveDraft();
                     setStudyPlanSubmitState(false, "수정 중이던 플랜이 삭제되었습니다. 현재 입력으로 새 플랜을 저장할 수 있습니다.", "");
                 }
                 renderSavedPlans();
@@ -1480,6 +1491,8 @@ function startEditingPlan(plan) {
     window.location.hash = "#start";
     showPlanStep(1);
     countryInput.focus();
+    draftCompleted = false;
+    saveDraft();
 }
 
 // 저장 버튼 위에서 현재 과정과 시험 목표를 함께 확인합니다.
@@ -1643,6 +1656,8 @@ studyPlanForm.addEventListener(
         try {
 
             await saveStudyPlan(plan);
+            draftCompleted = true;
+            clearDraft("플랜을 저장했습니다. 임시 작성 내용은 정리했습니다.");
             viewSavedPlan.hidden = false;
 
 
@@ -1654,6 +1669,7 @@ studyPlanForm.addEventListener(
             );
         }
         catch (error) {
+            saveDraft();
 
             setStudyPlanSubmitState(
                 false,
@@ -1760,3 +1776,161 @@ function closeMenuOnEscape(event) {
 }
 
 
+
+
+
+// 13주차 작성 중 상태 보관·복구
+const draftKey = "studyPathDraftV1";
+const draftStatus = document.querySelector("#draft-status");
+const draftDiscard = document.querySelector("#draft-discard");
+
+function getDraftValues() {
+    const activeStep = Array.from(planSteps).find(function (step) {
+        return !step.hidden;
+    });
+    const selectedExam = document.querySelector('input[name="language-test"]:checked');
+    return {
+        version: 1,
+        step: activeStep ? Number(activeStep.dataset.step) : 1,
+        country: countryInput.value,
+        completedItems: getCompletedItems(),
+        admissionDate: admissionDateInput.value,
+        deadlineCalculated: calculatedDaysLeft !== null,
+        targetSchool: targetSchool.value,
+        admissionTerm: admissionTerm.value,
+        languagePreparation: languageOption.checked,
+        languageTest: selectedExam ? selectedExam.value : "",
+        reviewMessage: examReviewMessage.textContent,
+        editingId: editingPlan ? editingPlan.id : null
+    };
+}
+
+function clearDraft(message = "") {
+    try {
+        sessionStorage.removeItem(draftKey);
+        draftStatus.textContent = message;
+        draftDiscard.hidden = true;
+    } catch {
+        draftStatus.textContent =
+            "임시 내용을 지우지 못했습니다. 새로고침하면 이전 내용이 다시 나타날 수 있습니다.";
+        draftDiscard.hidden = false;
+    }
+}
+
+function saveDraft() {
+    if (!draftReady || draftCompleted || planFlow.hidden) return;
+    const draft = getDraftValues();
+    const hasInput = draft.country || draft.completedItems.length || draft.admissionDate
+        || draft.targetSchool || draft.admissionTerm || draft.languagePreparation
+        || draft.editingId !== null;
+    if (!hasInput) {
+        clearDraft();
+        return;
+    }
+    try {
+        sessionStorage.setItem(draftKey, JSON.stringify(draft));
+        draftStatus.textContent = "작성 내용을 이 탭에 임시 보관했습니다.";
+        draftDiscard.hidden = false;
+    } catch {
+        draftStatus.textContent =
+            "임시 보관하지 못했습니다. 현재 입력은 유지되지만 새로고침하면 사라질 수 있습니다.";
+        draftDiscard.hidden = false;
+    }
+}
+
+function restoreDraft() {
+    let draft;
+    try {
+        draft = JSON.parse(sessionStorage.getItem(draftKey));
+    } catch {
+        clearDraft("임시 내용을 읽지 못했습니다. 새로 작성해 주세요.");
+        return;
+    }
+    if (!draft) return;
+    if (draft.version !== 1 || typeof draft.country !== "string"
+        || !Array.isArray(draft.completedItems)
+        || !Number.isInteger(draft.step) || draft.step < 1 || draft.step > 4) {
+        clearDraft("유효하지 않은 임시 내용을 정리했습니다. 새로 작성해 주세요.");
+        return;
+    }
+
+    if (draft.editingId !== null && draft.editingId !== undefined) {
+        editingPlan = savedPlans.find(function (plan) {
+            return plan.id === draft.editingId;
+        }) || null;
+    }
+    countryInput.value = draft.country;
+    prepareChecks.forEach(function (check) {
+        check.checked = draft.completedItems.includes(check.value);
+    });
+    admissionDateInput.value = typeof draft.admissionDate === "string" ? draft.admissionDate : "";
+    targetSchool.value = String(draft.targetSchool || "").slice(0, 60);
+    admissionTerm.value = String(draft.admissionTerm || "");
+    languageOption.checked = draft.languagePreparation === true;
+    syncLanguageFields();
+    languageInputs.forEach(function (input) {
+        input.checked = languageOption.checked && input.value === draft.languageTest;
+    });
+    handleCountryInput();
+    handlePrepareChange();
+    updateSchoolExperience();
+    updateExamReview();
+    examReviewMessage.textContent = typeof draft.reviewMessage === "string" ? draft.reviewMessage : "";
+
+    // 일수는 저장된 숫자를 사용하지 않고 현재 날짜로 다시 계산합니다.
+    if (draft.deadlineCalculated && admissionDateInput.value) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const days = Math.ceil(
+            (new Date(admissionDateInput.value + "T00:00:00") - today) / 86400000
+        );
+        if (days > 0) {
+            calculatedDaysLeft = days;
+            deadlineResult.textContent = countryInput.value + " 유학 목표일까지 " + days + "일 남았습니다.";
+            deadlineResult.classList.add("is-success");
+        } else {
+            deadlineError.textContent = "오늘 이후의 입학 목표일을 다시 선택해 주세요.";
+        }
+    }
+
+    planFlow.hidden = false;
+    planStart.hidden = true;
+    const count = getCheckedCount();
+    const completed = getCompletedItems();
+    planSummary.textContent = "목표 국가: " + countryInput.value
+        + " / 준비 진행률: " + count + " / 3 / "
+        + (completed.length ? "완료한 준비: " + completed.join(", ") : "아직 완료한 준비 항목이 없습니다.");
+    planCompleteMessage.textContent = countryInput.value
+        + " 유학 준비 상태를 확인했습니다. 현재 준비 진행률은 " + count + " / 3입니다.";
+    const step = countryInput.value.trim() ? draft.step : 1;
+    showPlanStep(step);
+    setStudyPlanSubmitState(false, "", "");
+    window.location.hash = "#start";
+    draftStatus.textContent = "작성 중이던 " + step + " / 4단계와 입력 내용을 복구했습니다. 이어서 작성해 주세요.";
+    draftDiscard.hidden = false;
+}
+
+document.querySelector("#start").addEventListener("input", function () {
+    draftCompleted = false;
+    saveDraft();
+});
+document.querySelector("#start").addEventListener("change", function () {
+    draftCompleted = false;
+    saveDraft();
+});
+deadlineCalculate.addEventListener("click", function () {
+    if (!draftCompleted) saveDraft();
+});
+planRestart.addEventListener("click", function () {
+    draftCompleted = false;
+    clearDraft("처음부터 새 플랜을 작성합니다.");
+});
+draftDiscard.addEventListener("click", function () {
+    if (studyPlanSave.disabled) return;
+    planRestart.click();
+    countryInput.focus();
+});
+
+
+restoreDraft();
+draftReady = true;

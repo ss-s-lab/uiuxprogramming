@@ -228,8 +228,8 @@ button:hover{
 
 button:focus,
 input:focus{
-  outline: 3px solid #9fc2f2;
-  outline-offset: 2px;
+  outline: 3px solid #172f57;
+  outline-offset: 4px;
 }
 
 button:active{
@@ -782,7 +782,12 @@ button:active{
 
 
 /* 11주차 웹 접근성 */
-:where(a, button, input, select, summary, [tabindex]):focus-visible{
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible{
   outline: 3px solid #172f57;
   outline-offset: 4px;
 }
@@ -920,4 +925,34 @@ input[type="radio"]{
 .ui-accordion__body{
   padding: var(--component-space);
   overflow-wrap: anywhere;
+}
+
+
+
+/* 13주차 작성 내용 복구 안내 */
+.draft-notice{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px;
+  color: #26374f;
+  background: #eef4fb;
+  border: 1px solid #b5c4d8;
+  border-radius: 10px;
+}
+.draft-notice:has(p:empty):has(button[hidden]){
+  display: none;
+}
+.draft-notice p{
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+
+/* 초기화 범위 안내 */
+.draft-notice .draft-reset-help{
+  flex-basis: 100%;
+  font-size: .9em;
 }
