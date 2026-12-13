@@ -6,6 +6,7 @@
 
 body{
   color: #252b35;
+  overflow-wrap: anywhere;
   font-family: 'Noto Sans KR', sans-serif;
   font-size: 17px;
   line-height: 1.7;
