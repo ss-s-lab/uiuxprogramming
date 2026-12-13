@@ -1,625 +1,316 @@
 <!DOCTYPE html>
 <html lang="ko">
-
-<head>
-  <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StudyPath | 유학 준비 서비스</title>
-
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
-   <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-  <a class="skip-link" href="#main-content">본문 바로가기</a>
-  <!--
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyPath | 유학 준비 서비스</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">본문 바로가기</a>
+    <!--
     사용자: 해외 유학을 준비하는 사람
     목적: 복잡한 유학 준비 과정을 체계적으로 관리
     핵심 행동: 목표 국가를 입력하고 맞춤 유학 준비 정보 확인
     정보 순서: 소개 → 주요 기능 → 이용 방법 → 시작하기
     -->
-
-  <header>
-    <h1>StudyPath</h1>
-    <p>복잡한 유학 준비를 한 곳에서 관리하세요.</p>
-
-     <button
-  id="menu-toggle"
-  class="menu-toggle"
-  type="button"
-  aria-controls="main-nav"
-  aria-expanded="false">
+    <header>
+      <h1>StudyPath</h1>
+      <p>복잡한 유학 준비를 한 곳에서 관리하세요.</p>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">
   메뉴 열기
 </button>
-
-<nav
-  id="main-nav"
-  class="main-nav"
-  aria-label="주요 메뉴">
-
-  <ul>
-    <li>
-      <a href="#about">서비스 소개</a>
-    </li>
-
-    <li>
-      <a href="#start">플랜 만들기</a>
-    </li>
-
-    <li>
-      <a href="#saved-goals">저장한 플랜</a>
-    </li>
-  </ul>
-</nav>
-  </header>
-
-
-
-  <main id="main-content" tabindex="-1">
-    <section id="about">
-    <h2>StudyPath란?</h2>
-
-    <div class="about-content">
-      <div class="about-text">
-        <p>StudyPath는 해외 유학을 준비하는 학생과 직장인을 위한 유학 준비 관리 서비스입니다.</p>
-
-        <p>학교 지원, 어학 시험, 서류 준비 등 복잡한 유학 준비 과정을 
+      <nav id="main-nav" class="main-nav" aria-label="주요 메뉴">
+        <ul>
+          <li>
+            <a href="#about">서비스 소개</a>
+          </li>
+          <li>
+            <a href="#start">플랜 만들기</a>
+          </li>
+          <li>
+            <a href="#saved-goals">저장한 플랜</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section id="about">
+        <h2>StudyPath란?</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>StudyPath는 해외 유학을 준비하는 학생과 직장인을 위한 유학 준비 관리 서비스입니다.</p>
+            <p>학교 지원, 어학 시험, 서류 준비 등 복잡한 유학 준비 과정을
           단계별로 정리하여 자신의 준비 상황을 쉽게 확인할 수 있도록 도와줍니다.
         </p>
-     </div>
-
-     <img src="assets/images/service.png" 
-     alt="노트북과 자료를 활용해 유학 준비 계획을 세우는 사용자">
-     </div>
-  </section>
-
-<section id="features">
-  <h2>주요 기능</h2>
-
-  <div class="tabs ui-tabs" data-tabs role="tablist" aria-label="유학 준비 정보 선택">
-
-    <button
-      id="tab-schedule"
-      class="tab is-active"
-      type="button"
-      role="tab"
-      aria-selected="true" tabindex="0"
-      aria-controls="panel-schedule"
-      data-target="#panel-schedule">
+          </div>
+          <img src="assets/images/service.png" alt="노트북과 자료를 활용해 유학 준비 계획을 세우는 사용자">
+        </div>
+      </section>
+      <section id="features">
+        <h2>주요 기능</h2>
+        <div class="tabs ui-tabs" data-tabs role="tablist" aria-label="유학 준비 정보 선택">
+          <button id="tab-schedule" class="tab is-active" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="panel-schedule" data-target="#panel-schedule">
       맞춤 준비 일정
     </button>
-
-    <button
-      id="tab-language"
-      class="tab"
-      type="button"
-      role="tab"
-      aria-selected="false" tabindex="-1"
-      aria-controls="panel-language"
-      data-target="#panel-language">
+          <button id="tab-language" class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-language" data-target="#panel-language">
       어학 시험 관리
     </button>
-
-    <button
-      id="tab-document"
-      class="tab"
-      type="button"
-      role="tab"
-      aria-selected="false" tabindex="-1"
-      aria-controls="panel-document"
-      data-target="#panel-document">
+          <button id="tab-document" class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-document" data-target="#panel-document">
       지원 서류
     </button>
-
-  </div>
-
-  <div
-    id="panel-schedule"
-    class="panel is-active"
-    role="tabpanel" tabindex="0"
-    aria-labelledby="tab-schedule">
-
-    <h3>맞춤 준비 일정</h3>
-    <p>
+        </div>
+        <div id="panel-schedule" class="panel is-active" role="tabpanel" tabindex="0" aria-labelledby="tab-schedule">
+          <h3>맞춤 준비 일정</h3>
+          <p>
       목표 국가와 지원 시기에 맞춰 필요한 준비 일정과
       마감일을 확인할 수 있습니다.
     </p>
-  </div>
-
-  <div
-    id="panel-language"
-    class="panel"
-    role="tabpanel" tabindex="0"
-    aria-labelledby="tab-language"
-    hidden>
-
-    <h3>어학 시험 관리</h3>
-    <p>
+        </div>
+        <div id="panel-language" class="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-language" hidden>
+          <h3>어학 시험 관리</h3>
+          <p>
       IELTS, TOEFL 등 필요한 어학 시험과
       목표 점수를 확인하고 관리할 수 있습니다.
     </p>
-  </div>
-
-  <div
-    id="panel-document"
-    class="panel"
-    role="tabpanel" tabindex="0"
-    aria-labelledby="tab-document"
-    hidden>
-
-    <h3>지원 서류</h3>
-    <p>
+        </div>
+        <div id="panel-document" class="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-document" hidden>
+          <h3>지원 서류</h3>
+          <p>
       자기소개서, 성적표, 어학 성적 등
       지원에 필요한 서류를 확인하고 관리할 수 있습니다.
     </p>
-  </div>
-
-</section>
-
-<section id="how">
-  <h2>이용 방법</h2>
-
-  <ol>
-    <li>목표 국가와 현재 준비 상태를 입력합니다.</li>
-    <li>목표 입학일을 설정하고 남은 준비 기간을 확인합니다.</li>
-    <li>
-  지원 희망 학교와 유학 과정을 입력해
-  유학 준비 플랜으로 저장합니다.
-</li>
-  </ol>
-</section>
-
-   <section id="start">
-  <h2>플랜 만들기</h2>
-
-  <button id="planStart" type="button">
+        </div>
+      </section>
+      <section id="how">
+        <h2>이용 방법</h2>
+        <ol>
+          <li>목표 국가와 현재 준비 상태, 입학일과 지원 목표를 한 화면에서 입력합니다.</li>
+          <li>입력 내용을 확인하고 플랜을 저장합니다.</li>
+          <li>저장한 플랜에서 상세 내용을 확인하거나 수정합니다.</li>
+        </ol>
+      </section>
+      <section id="start">
+        <h2>플랜 만들기</h2>
+        <button id="planStart" type="button">
     플랜 만들기 시작
   </button>
-
-  <div class="draft-notice">
-    <p id="draft-status" role="status" aria-live="polite"></p>
-    <button id="draft-discard" type="button" aria-describedby="draft-reset-help" hidden>처음부터 입력하기</button>
-    <p id="draft-reset-help" class="draft-reset-help">처음부터 입력하면 작성 중인 내용만 초기화됩니다. 저장한 플랜은 유지됩니다.</p>
-  </div>
-
-  <div id="planFlow" hidden>
-
-    <p id="planProgress" aria-live="polite">
-      1 / 4 · 목표 국가 입력
-    </p>
-
-    <!-- 1단계: 목표 국가 입력 -->
-    <section class="plan-step" data-step="1">
-      <h3>목표 국가</h3>
-
-      <label for="country">유학을 준비할 국가</label>
-
-      <input
-        type="text"
-        id="country"
-        name="country"
-        placeholder="예: 독일, 프랑스, 미국"
-        aria-describedby="countryError">
-
-      <p id="countryError" role="alert"></p>
-
-      <button id="planNext1" type="button">
-        준비 상태 선택하기
-      </button>
-    </section>
-
-
-    <!-- 2단계: 준비 상태 선택 -->
-    <section class="plan-step" data-step="2" hidden>
-      <h3 id="prepare-title">
+        <div class="draft-notice">
+          <p id="draft-status" role="status" aria-live="polite"></p>
+          <button id="draft-discard" type="button" aria-describedby="draft-reset-help" hidden>처음부터 입력하기</button>
+          <p id="draft-reset-help" class="draft-reset-help">처음부터 입력하면 작성 중인 내용만 초기화됩니다. 저장한 플랜은 유지됩니다.</p>
+          </div>
+        <div id="planFlow" hidden>
+          <p id="planProgress" aria-live="polite">1 / 2 · 플랜 정보 입력</p>
+          <form id="study-plan-form" novalidate="" aria-busy="false">
+            <section class="plan-step" data-step="1">
+              <h3>플랜 정보 입력</h3>
+              <div class="plan-field-group">
+                <h4>목표 국가</h4>
+                <label for="country">유학을 준비할 국가 <span class="required">필수</span></label>
+                <input type="text" id="country" name="country" placeholder="예: 독일, 프랑스, 미국" aria-describedby="countryError" aria-required="true">
+                <p id="countryError" role="alert"></p>
+              </div>
+              <div class="plan-field-group">
+                <h4 id="prepare-title">
         유학 준비 체크리스트
-      </h3>
-
-      <p>
-        현재까지 준비한 항목을 선택해 주세요.
+      </h4>
+                <p>
+        현재까지 준비한 항목을 선택해 주세요. 완료한 항목이 없으면 선택하지 않아도 됩니다.
       </p>
-
-      <label class="check-item">
-        <input
-          class="prepare-check"
-          type="checkbox"
-          value="지원할 학교 조사">
+                <label class="check-item">
+                  <input class="prepare-check" type="checkbox" value="지원할 학교 조사">
         지원할 학교 조사
       </label>
-
-      <label class="check-item">
-        <input
-          class="prepare-check"
-          type="checkbox"
-          value="어학 시험 준비">
+                <label class="check-item">
+                  <input class="prepare-check" type="checkbox" value="어학 시험 준비">
         어학 시험 준비
       </label>
-
-      <label class="check-item">
-        <input
-          class="prepare-check"
-          type="checkbox"
-          value="지원 서류 준비">
+                <label class="check-item">
+                  <input class="prepare-check" type="checkbox" value="지원 서류 준비">
         지원 서류 준비
       </label>
-
-      <p id="progress-message" aria-live="polite">
+                <p id="progress-message" aria-live="polite">
         준비 진행률: 0 / 3
       </p>
-
-      <div class="plan-actions">
-        <button id="planBack2" type="button">
-          목표 국가 수정하기
-        </button>
-
-        <button id="planNext2" type="button">
-          준비 내용 확인하기
-        </button>
-      </div>
-    </section>
-
-
-    <!-- 3단계: 내용 확인 -->
-    <section class="plan-step" data-step="3" hidden>
-      <h3>유학 준비 내용 확인</h3>
-
-      <p id="planSummary"></p>
-
-      <div class="plan-actions">
-        <button id="planBack3" type="button">
-          준비 상태 수정하기
-        </button>
-
-        <button id="planComplete" type="button">
-          다음 단계
-        </button>
-      </div>
-    </section>
-
- <!-- 완료 -->
-<section class="plan-step" data-step="4" hidden>
-  <h3>입학일과 지원 목표 입력</h3>
-
-  <p id="planCompleteMessage"></p>
-
-  <!-- 중간고사 새 기능 -->
-  <div id="deadlinePlanner">
-    <h4>목표 입학일 설정</h4>
-
-    <p>
-      목표 입학일을 선택하면 유학 준비 기간이 얼마나 남았는지 확인할 수 있습니다.
-    </p>
-
-    <label for="admissionDate">
-      목표 입학일
+              </div>
+              <div id="deadlinePlanner">
+                <h4>목표 입학일 설정</h4>
+                <p>목표 입학일을 선택해 주세요. 입력 내용을 확인할 때 남은 준비 기간을 함께 계산합니다.</p>
+                <label for="admissionDate">
+      목표 입학일 <span class="required">필수</span>
     </label>
-
-    <input
-      type="date"
-      id="admissionDate"
-      name="admissionDate">
-
-    <p id="deadlineError" role="alert"></p>
-
-    <button id="deadlineCalculate" type="button">
-      남은 준비 기간 확인하기
+                <input type="date" id="admissionDate" name="admissionDate" aria-required="true" aria-describedby="deadlineError deadlineResult">
+                <p id="deadlineError" role="alert"></p>
+                <button id="deadlineCalculate" type="button">
+      남은 준비 기간 미리 확인하기
     </button>
-
-    <p id="deadlineResult" aria-live="polite"></p>
- 
-  </div>
-
-<section id="study-plan-section">
-
-  <h4>학교·유학 과정·어학 목표</h4>
-
-  <p>
-    위에서 설정한 목표 국가, 준비 상태, 목표 입학일에
-    지원 희망 학교 또는 전공과 유학 과정을 더해
-    하나의 유학 준비 플랜으로 저장해 보세요.
-  </p>
-
-  <form id="study-plan-form" novalidate aria-busy="false">
-
-    <!-- 지원 희망 학교 또는 전공 -->
-    <div class="study-field" id="school-field">
-
-      <label for="target-school">
+                <p id="deadlineResult" aria-live="polite"></p>
+              </div>
+              <section id="study-plan-section">
+                <h4>학교·유학 과정·어학 목표</h4>
+                <p>지원할 학교 또는 전공과 유학 과정을 입력하고, 필요한 경우 어학시험 목표를 선택해 주세요.</p>
+                <!-- 지원 희망 학교 또는 전공 -->
+                <div class="study-field" id="school-field">
+                  <label for="target-school">
         지원 희망 학교 또는 전공
         <span class="required">필수</span>
-      </label>
-
-      <input
-        id="target-school"
-        name="targetSchool"
-        type="text"
-        minlength="2"
-        maxlength="60"
-        required
-        placeholder="예: OO대학교, 경영학"
-        aria-describedby="school-help school-count school-error">
-
-      <div class="study-field-meta">
-        <p id="school-help">
+                  </label>
+                  <input id="target-school" name="targetSchool" type="text" minlength="2" maxlength="60" required placeholder="예: OO대학교, 경영학" aria-describedby="school-help school-count school-error">
+                  <div class="study-field-meta">
+                    <p id="school-help">
           학교명이나 관심 전공을 2자 이상 입력해 주세요.
         </p>
-
-        <p id="school-count">
+                    <p id="school-count">
           0 / 60자
         </p>
-      </div>
-
-      <p
-        id="school-error"
-        class="study-error"
-        role="alert">
+                  </div>
+                  <p id="school-error" class="study-error" role="alert">
       </p>
-
-    </div>
-
-
-    <!-- 희망 유학 과정 -->
-    <div class="study-field">
-
-      <label for="admission-term">
+                </div>
+                <!-- 희망 유학 과정 -->
+                <div class="study-field">
+                  <label for="admission-term">
         희망 유학 과정
         <span class="required">필수</span>
-      </label>
-
-      <select
-        id="admission-term"
-        name="admissionTerm"
-        required
-        aria-describedby="term-help term-error">
-
-        <option value="">
+                  </label>
+                  <select id="admission-term" name="admissionTerm" required aria-describedby="term-help term-error">
+                    <option value="">
           유학 과정을 선택해 주세요
         </option>
-
-        <option value="학사">학사 과정</option>
-        <option value="석사">석사 과정</option>
-        <option value="박사">박사 과정</option>
-        <option value="어학연수">어학연수</option>
-        <option value="기타">기타 과정</option>
-      </select>
-
-      <p id="term-help" class="study-help">
+                    <option value="학사">학사 과정</option>
+                    <option value="석사">석사 과정</option>
+                    <option value="박사">박사 과정</option>
+                    <option value="어학연수">어학연수</option>
+                    <option value="기타">기타 과정</option>
+                  </select>
+                  <p id="term-help" class="study-help">
         현재 준비하고 있는 유학 과정을 선택해 주세요.
       </p>
-
-      <p
-        id="term-error"
-        class="study-error"
-        role="alert">
+                  <p id="term-error" class="study-error" role="alert">
       </p>
-
-    </div>
-
-
-    <!-- 9주차 조건부 입력 -->
-    <div class="study-field">
-
-      <label
-        class="study-check-row"
-        for="language-option">
-
-        <input
-          id="language-option"
-          name="languagePreparation"
-          type="checkbox"
-          value="included"
-          aria-controls="language-options"
-          aria-expanded="false">
-
-        <span>
-          <strong>
+                </div>
+                <!-- 9주차 조건부 입력 -->
+                <div class="study-field">
+                  <label class="study-check-row" for="language-option">
+                    <input id="language-option" name="languagePreparation" type="checkbox" value="included" aria-controls="language-options" aria-expanded="false">
+                    <span>
+                      <strong>
             어학 시험 목표도 함께 저장하기
           </strong>
-
-          <small>
+                      <small>
             선택하면 준비할 어학시험을 함께 설정할 수 있습니다.
           </small>
-        </span>
-
-      </label>
-
-      <fieldset
-        id="language-options"
-        class="language-options"
-        hidden
-        disabled>
-
-        <legend>준비할 어학 시험</legend>
-
-        <div class="language-radio-list">
-
-          <label>
-            <input
-              type="radio"
-              name="language-test"
-              value="IELTS">
+                    </span>
+                  </label>
+                  <fieldset id="language-options" class="language-options" hidden disabled>
+                    <legend>준비할 어학 시험</legend>
+                    <div class="language-radio-list">
+                      <label>
+                        <input type="radio" name="language-test" value="IELTS">
             IELTS
           </label>
-
-          <label>
-            <input
-              type="radio"
-              name="language-test"
-              value="TOEFL">
+                      <label>
+                        <input type="radio" name="language-test" value="TOEFL">
             TOEFL
           </label>
-
-          <label>
-            <input
-              type="radio"
-              name="language-test"
-              value="PTE">
+                      <label>
+                        <input type="radio" name="language-test" value="PTE">
             PTE
           </label>
-
-          <label>
-            <input
-              type="radio"
-              name="language-test"
-              value="기타">
+                      <label>
+                        <input type="radio" name="language-test" value="기타">
             기타 어학시험
           </label>
-
-        </div>
-
-      </fieldset>
-
-      <p
-        id="language-error"
-        class="study-error"
-        role="alert">
+                    </div>
+                  </fieldset>
+                  <p id="language-error" class="study-error" role="alert">
       </p>
-
-    </div>
-
-
-    <section id="exam-review" class="exam-review" aria-labelledby="exam-review-title">
-      <h5 id="exam-review-title">저장할 지원 목표</h5>
-      <p id="exam-review-summary" role="status" aria-live="polite"></p>
-      <p id="exam-review-message" role="status" aria-live="polite"></p>
-    </section>
-
-    <button
-      id="study-plan-save"
-      type="submit">
+                </div>
+                <section id="exam-review" class="exam-review" aria-labelledby="exam-review-title">
+                  <h5 id="exam-review-title">저장할 지원 목표</h5>
+                  <p id="exam-review-summary" role="status" aria-live="polite"></p>
+                  <p id="exam-review-message" role="status" aria-live="polite"></p>
+                </section>
+              </section>
+              <button id="planReview" type="submit">입력 내용 확인하기</button>
+            </section>
+            <section class="plan-step" data-step="2" hidden="">
+              <h3>확인하고 저장</h3>
+              <dl id="planSummary" class="plan-summary"></dl>
+              <div class="plan-actions">
+                <button id="planBack4" type="button">입력 내용 수정하기</button>
+                <button id="study-plan-save" type="submit">
       유학 준비 플랜 저장하기
     </button>
-
-    <p
-      id="study-plan-status"
-      role="status"
-      aria-live="polite">
+              </div>
+              <a id="view-saved-plan" href="#saved-goals" hidden>저장한 플랜 보기</a>
+            </section>
+            <p id="study-plan-status" role="status" aria-live="polite">
     </p>
-
-  </form>
-  <a id="view-saved-plan" href="#saved-goals" hidden>저장한 플랜 보기</a>
-</section>
-
-  <div class="plan-actions">
-  <button id="planBack4" type="button">준비 내용 다시 확인</button>
-  <button id="planRestart" type="button">
+          </form>
+          <button id="planRestart" type="button">
   다시 시작하기
 </button>
-  </div>
-</section>
-
-</div>
-
-</section>
-
-<!-- 10주차 목록 -->
-<section id="saved-goals">
-  <p id="goal-action-status" role="status"></p>
-
-  <h2>저장한 플랜</h2>
-
-  <p>
+        </div>
+      </section>
+      <!-- 10주차 목록 -->
+      <section id="saved-goals">
+        <p id="goal-action-status" role="status"></p>
+        <h2>저장한 플랜</h2>
+        <p>
     저장한 유학 준비 플랜을 현재 준비 상태에 따라 확인할 수 있습니다.
   </p>
-<div
-  class="goal-filters"
-  role="group"
-  aria-label="유학 준비 상태 필터">
-
-  <button
-    class="goal-filter is-active"
-    type="button"
-    data-filter="all"
-    aria-pressed="true">
+        <div class="goal-filters" role="group" aria-label="유학 준비 상태 필터">
+          <button class="goal-filter is-active" type="button" data-filter="all" aria-pressed="true">
     전체
   </button>
-
-  <button
-    class="goal-filter"
-    type="button"
-    data-filter="준비 시작 전"
-    aria-pressed="false">
+          <button class="goal-filter" type="button" data-filter="준비 시작 전" aria-pressed="false">
     준비 시작 전
   </button>
-
-  <button
-    class="goal-filter"
-    type="button"
-    data-filter="준비 중"
-    aria-pressed="false">
+          <button class="goal-filter" type="button" data-filter="준비 중" aria-pressed="false">
     준비 중
   </button>
-
-  <button
-    class="goal-filter"
-    type="button"
-    data-filter="체크리스트 완료"
-    aria-pressed="false">
+          <button class="goal-filter" type="button" data-filter="체크리스트 완료" aria-pressed="false">
     체크리스트 완료
   </button>
-
-</div>
-
-  <p id="goal-count" aria-live="polite">
+        </div>
+        <p id="goal-count" aria-live="polite">
     현재 표시 중인 플랜 0개
   </p>
-
-
-  <div id="goal-empty">
-
-    <h3>
+        <div id="goal-empty">
+          <h3>
       아직 저장한 유학 준비 플랜이 없습니다.
     </h3>
-
-    <p>
+          <p>
       목표 국가와 준비 상태를 입력해 첫 번째 플랜을 만들어 보세요.
     </p>
-
-    <a href="#start">
+          <a href="#start">
       플랜 만들기 시작
     </a>
-
-  </div>
-
-
-  <div id="goal-list"></div>
-
-</section>
-
- <section id="newsletter" class="newsletter-card">
-  <h3>유학 소식 받기</h3>
-
-  <form id="newsletter-form">
-    <label for="email">이메일</label>
-
-    <input
-      type="email"
-      id="email"
-      name="email"
-      placeholder="example@email.com">
-
-    <button id="newsletter-button" type="submit">
+        </div>
+        <div id="goal-list"></div>
+      </section>
+      <section id="newsletter" class="newsletter-card">
+        <h3>유학 소식 받기</h3>
+        <form id="newsletter-form">
+          <label for="email">이메일</label>
+          <input type="email" id="email" name="email" placeholder="example@email.com">
+          <button id="newsletter-button" type="submit">
       소식 받기
     </button>
-  </form>
-
-  <p id="newsletter-message" aria-live="polite">
+        </form>
+        <p id="newsletter-message" aria-live="polite">
     이메일을 입력한 뒤 신청해 주세요.
   </p>
-</section>
-
-  </main>
-  
-  <footer>
-    <small>© 2026 StudyPath</small>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-
+      </section>
+    </main>
+    <footer>
+      <small>© 2026 StudyPath</small>
+    </footer>
+    <script src="script.js"></script>
+  </body>
 </html>
-
-
-

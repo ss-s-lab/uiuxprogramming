@@ -245,27 +245,36 @@ const planProgress = document.querySelector("#planProgress");
 
 const countryError = document.querySelector("#countryError");
 const planSummary = document.querySelector("#planSummary");
-const planCompleteMessage =
-    document.querySelector("#planCompleteMessage");
-
-const planNext1 = document.querySelector("#planNext1");
-const planBack2 = document.querySelector("#planBack2");
-const planNext2 = document.querySelector("#planNext2");
-const planBack3 = document.querySelector("#planBack3");
-const planComplete = document.querySelector("#planComplete");
 const planRestart = document.querySelector("#planRestart");
 const planBack4 = document.querySelector("#planBack4");
+const planReview = document.querySelector("#planReview");
+const planStepNames = ["플랜 정보 입력", "확인하고 저장"];
 
-const planStepNames = [
-    "목표 국가 입력",
-    "준비 상태 선택",
-    "내용 확인",
-    "입학일과 지원 목표 입력"
-];
-
+function updatePlanSummary() {
+    const selectedExam = document.querySelector('input[name="language-test"]:checked');
+    const items = [
+        ["목표 국가", countryInput.value.trim()],
+        ["준비 상태", getPlanStatus(getCheckedCount()) + " · " + getCheckedCount() + " / 3"],
+        ["완료한 준비", getCompletedItems().join(", ") || "없음"],
+        ["목표 입학일", admissionDateInput.value],
+        ["남은 준비 기간", calculatedDaysLeft === null ? "재계산 필요" : calculatedDaysLeft + "일"],
+        ["학교 또는 전공", targetSchool.value.trim()],
+        ["유학 과정", admissionTerm.value],
+        ["어학시험 목표", languageOption.checked && selectedExam ? selectedExam.value : "미설정"]
+    ];
+    planSummary.replaceChildren();
+    items.forEach(function (item) {
+        const label = document.createElement("dt");
+        const value = document.createElement("dd");
+        label.textContent = item[0];
+        value.textContent = item[1];
+        planSummary.append(label, value);
+    });
+}
 
 // 현재 단계 표시
 function showPlanStep(step) {
+    if (step === 2) updatePlanSummary();
 
     planSteps.forEach(function (item) {
         item.hidden =
@@ -294,112 +303,19 @@ planStart.addEventListener("click", function () {
 });
 
 
-// 1단계 → 2단계
-planNext1.addEventListener("click", function () {
-
-    const country = countryInput.value.trim();
-
-    if (country === "") {
-
-        countryError.textContent =
-            "목표 국가를 입력해 주세요. 예: 독일, 프랑스";
-
-        countryInput.classList.add("has-error");
-        countryInput.focus();
-
-        return;
-    }
-
-    countryError.textContent = "";
-    countryInput.classList.remove("has-error");
-
-    showPlanStep(2);
-});
-
-
-// 국가를 다시 입력하면 오류 상태 제거
+// 국가를 다시 입력하면 오류 상태를 갱신합니다.
 countryInput.addEventListener("input", function () {
-
-    if (countryInput.value.trim() !== "") {
+    if (countryInput.value.trim()) {
         countryError.textContent = "";
         countryInput.classList.remove("has-error");
+        countryInput.removeAttribute("aria-invalid");
     }
-});
-
-
-// 2단계 → 1단계
-planBack2.addEventListener("click", function () {
-
-    showPlanStep(1);
-    countryInput.focus();
-});
-
-
-// 2단계 → 3단계
-planNext2.addEventListener("click", function () {
-
-    const country = countryInput.value.trim();
-    const checkedCount = getCheckedCount();
-
-    let completedItems = [];
-
-    prepareChecks.forEach(function (check) {
-
-        if (check.checked === true) {
-            completedItems.push(check.value);
-        }
-    });
-
-    let completedText =
-        "아직 완료한 준비 항목이 없습니다.";
-
-    if (completedItems.length > 0) {
-        completedText =
-            "완료한 준비: "
-            + completedItems.join(", ");
-    }
-
-    planSummary.textContent =
-        "목표 국가: "
-        + country
-        + " / 준비 진행률: "
-        + checkedCount
-        + " / 3 / "
-        + completedText;
-
-    showPlanStep(3);
-});
-
-
-// 3단계 → 2단계
-planBack3.addEventListener("click", function () {
-
-    showPlanStep(2);
-});
-
-
-// 플랜 완료
-planComplete.addEventListener("click", function () {
-
-    const country = countryInput.value.trim();
-    const checkedCount = getCheckedCount();
-
-    planCompleteMessage.textContent =
-        country
-        + " 유학 준비 상태를 확인했습니다. "
-        + "현재 준비 진행률은 "
-        + checkedCount
-        + " / 3입니다.";
-
-    showPlanStep(4);
-    admissionDateInput.focus();
 });
 
 planBack4.addEventListener("click", function () {
-    showPlanStep(3);
-    planComplete.focus();
+    showPlanStep(1);
+    countryInput.focus();
 });
-
 
 // 다시 시작하기
 planRestart.addEventListener("click", function () {
@@ -423,9 +339,10 @@ planRestart.addEventListener("click", function () {
 
     countryError.textContent = "";
     countryInput.classList.remove("has-error");
+    countryInput.removeAttribute("aria-invalid");
 
     planSummary.textContent = "";
-    planCompleteMessage.textContent = "";
+
 
     showPlanStep(1);
 
@@ -478,6 +395,7 @@ admissionDateInput.addEventListener(
         );
 
         calculatedDaysLeft = null;
+        admissionDateInput.removeAttribute("aria-invalid");
     }
 );
 
@@ -845,6 +763,7 @@ function setStudyPlanSubmitState(
     studyPlanSave.disabled = loading;
     planRestart.disabled = loading;
     planBack4.disabled = loading;
+    planReview.disabled = loading;
     document.querySelectorAll(".goal-card button").forEach(function (button) {
         button.disabled = loading;
     });
@@ -1547,66 +1466,37 @@ studyPlanForm.addEventListener(
         if (studyPlanSave.disabled) return;
         viewSavedPlan.hidden = true;
 
-        const schoolValid =
-            validateSchool();
+        const countryValid = countryInput.value.trim() !== "";
+        countryInput.classList.toggle("has-error", !countryValid);
+        countryError.textContent = countryValid
+            ? "" : "목표 국가를 입력해 주세요. 예: 독일, 프랑스";
+        if (countryValid) countryInput.removeAttribute("aria-invalid");
+        else countryInput.setAttribute("aria-invalid", "true");
 
-        const termValid =
-            validateAdmissionTerm();
+        const schoolValid = validateSchool();
+        const termValid = validateAdmissionTerm();
+        const languageValid = validateLanguage();
+        deadlineCalculate.click();
+        const dateValid = calculatedDaysLeft !== null;
+        if (dateValid) admissionDateInput.removeAttribute("aria-invalid");
+        else admissionDateInput.setAttribute("aria-invalid", "true");
 
-        const languageValid =
-            validateLanguage();
-
-
-        if (
-            !schoolValid
-            || !termValid
-            || !languageValid
-        ) {
-
-            setStudyPlanSubmitState(
-                false,
-                "입력 내용을 확인한 뒤 다시 제출해 주세요.",
-                "error"
-            );
-
-
-            const firstInvalid =
-                studyPlanForm.querySelector(
-                    '[aria-invalid="true"]'
-                );
-
-
-            if (firstInvalid) {
-
-                firstInvalid.focus();
-            }
-
-
+        if (!countryValid || !dateValid || !schoolValid || !termValid || !languageValid) {
+            showPlanStep(1);
+            setStudyPlanSubmitState(false, "입력 내용을 확인해 주세요.", "error");
+            const firstInvalid = studyPlanForm.querySelector('[aria-invalid="true"]');
+            if (firstInvalid) firstInvalid.focus();
             return;
         }
 
-
-        if (
-            countryInput.value
-                .trim() === ""
-            || admissionDateInput
-                .value === ""
-            || calculatedDaysLeft
-                === null
-        ) {
-
-            setStudyPlanSubmitState(
-                false,
-                "먼저 목표 국가와 목표 입학일을 설정하고 남은 준비 기간을 확인해 주세요.",
-                "error"
-            );
-
-            window.location.hash =
-                "#start";
-
+        const activeStep = Array.from(planSteps).find(function (step) {
+            return !step.hidden;
+        });
+        if (activeStep.dataset.step === "1") {
+            setStudyPlanSubmitState(false, "", "");
+            showPlanStep(2);
             return;
         }
-
 
         const formData =
             new FormData(
@@ -1790,7 +1680,7 @@ function getDraftValues() {
     });
     const selectedExam = document.querySelector('input[name="language-test"]:checked');
     return {
-        version: 1,
+        version: 2,
         step: activeStep ? Number(activeStep.dataset.step) : 1,
         country: countryInput.value,
         completedItems: getCompletedItems(),
@@ -1847,9 +1737,9 @@ function restoreDraft() {
         return;
     }
     if (!draft) return;
-    if (draft.version !== 1 || typeof draft.country !== "string"
+    if (![1, 2].includes(draft.version) || typeof draft.country !== "string"
         || !Array.isArray(draft.completedItems)
-        || !Number.isInteger(draft.step) || draft.step < 1 || draft.step > 4) {
+        || !Number.isInteger(draft.step) || draft.step < 1 || draft.step > (draft.version === 1 ? 4 : 2)) {
         clearDraft("유효하지 않은 임시 내용을 정리했습니다. 새로 작성해 주세요.");
         return;
     }
@@ -1895,18 +1785,11 @@ function restoreDraft() {
 
     planFlow.hidden = false;
     planStart.hidden = true;
-    const count = getCheckedCount();
-    const completed = getCompletedItems();
-    planSummary.textContent = "목표 국가: " + countryInput.value
-        + " / 준비 진행률: " + count + " / 3 / "
-        + (completed.length ? "완료한 준비: " + completed.join(", ") : "아직 완료한 준비 항목이 없습니다.");
-    planCompleteMessage.textContent = countryInput.value
-        + " 유학 준비 상태를 확인했습니다. 현재 준비 진행률은 " + count + " / 3입니다.";
-    const step = countryInput.value.trim() ? draft.step : 1;
+    const step = draft.version === 2 && countryInput.value.trim() ? draft.step : 1;
     showPlanStep(step);
     setStudyPlanSubmitState(false, "", "");
     window.location.hash = "#start";
-    draftStatus.textContent = "작성 중이던 " + step + " / 4단계와 입력 내용을 복구했습니다. 이어서 작성해 주세요.";
+    draftStatus.textContent = "작성 중이던 " + step + " / 2단계와 입력 내용을 복구했습니다. 이어서 작성해 주세요.";
     draftDiscard.hidden = false;
 }
 
