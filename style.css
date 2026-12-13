@@ -90,6 +90,12 @@ footer{
   margin-top: 16px;
 }
 
+.primary-start{
+  max-width: 100%;
+  margin-top: 8px;
+  text-align: center;
+}
+
 
 /* 서비스 소개 */
 

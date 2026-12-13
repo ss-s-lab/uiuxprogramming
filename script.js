@@ -292,15 +292,24 @@ function showPlanStep(step) {
 
 
 // 유학 준비 시작
-planStart.addEventListener("click", function () {
+function startOrContinuePlan() {
+    window.location.hash = "#start";
+    setMenuOpen(false);
 
-    planFlow.hidden = false;
-    planStart.hidden = true;
+    if (planFlow.hidden) {
+        planFlow.hidden = false;
+        planStart.hidden = true;
+        showPlanStep(1);
+        countryInput.focus();
+    } else {
+        // 작성 중인 입력값과 확인 단계를 유지합니다.
+        const heading = document.querySelector('.plan-step:not([hidden]) h3');
+        heading.focus();
+    }
+}
 
-    showPlanStep(1);
-
-    countryInput.focus();
-});
+planStart.addEventListener("click", startOrContinuePlan);
+document.querySelector("#quick-plan-start").addEventListener("click", startOrContinuePlan);
 
 
 // 국가를 다시 입력하면 오류 상태를 갱신합니다.
