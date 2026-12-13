@@ -1,0 +1,45 @@
+1. 최종 배포 주소
+https://ss-s-lab.github.io/uiuxprogramming/index.html
+
+2. GitHub 저장소 주소
+https://github.com/ss-s-lab/uiuxprogramming
+
+3. 사이트 완성 보고서
+
+기말고사 · 사이트 완성 보고서
+
+1. 제출 주소
+- 서비스 이름: StudyPath
+- 최종 배포 주소: https://ss-s-lab.github.io/uiuxprogramming/index.html
+- GitHub 저장소 주소: https://github.com/ss-s-lab/uiuxprogramming
+- 14주차 개선 기록: https://github.com/ss-s-lab/uiuxprogramming/commit/dd9e591650e5c2ce5d8b2790ab2db137b2d94ea2
+
+2. 서비스 소개와 이용 방법
+- 해외 유학을 준비하는 학생과 직장인이 목표 국가, 현재 준비 상태, 목표 입학일과 지원 학교를 플랜으로 정리하는 서비스입니다.
+- 대표 과업은 유학 준비 플랜을 작성하고 저장한 뒤 목록에서 다시 확인하는 것입니다.
+- 첫 화면의 ‘유학 준비 플랜 작성하기’ → 국가·준비 체크·입학일·학교 또는 전공·유학 과정 입력 → 필요한 경우 어학시험 선택 → ‘입력 내용 확인하기’ → ‘유학 준비 플랜 저장하기’ → ‘저장한 플랜 보기’ → 상세 내용 확인 순서로 이용합니다. 결과 목록에서는 준비 상태별로 필터를 선택하거나 플랜을 수정할 수 있습니다.
+
+3. 14주차 이후 고친 내용
+- 바꾼 화면이나 파일: 첫 화면과 주요 기능 설명, index.html·style.css·script.js.
+- 14주차에는 단계 이동이 많다는 의견을 반영해 기존 4단계를 ‘정보 입력 → 확인·저장’의 2단계로 줄였습니다. 입학일까지 남은 기간도 확인 화면으로 이동할 때 함께 계산하도록 했습니다.
+- 기말 점검에서는 첫 화면에 플랜 작성 시작 버튼이 바로 보이지 않는 점을 보완했습니다. 상단에 대상 사용자와 서비스 목적을 적고 ‘유학 준비 플랜 작성하기’ 버튼을 추가했습니다. 버튼을 누르면 국가 입력칸으로 이동하며, 작성 중인 플랜이 있으면 입력값과 현재 단계를 유지해 이어서 보여 줍니다.
+- 기능 소개는 실제로 가능한 남은 준비 기간 확인, 어학시험 선택 저장, 서류 준비 여부 체크로 설명을 맞췄습니다. 배포된 HTML과 CSS·JavaScript의 버전도 맞춰 이전 파일이 남는 경우를 줄였습니다.
+- 수정 전 화면: https://ss-s-lab.github.io/uiuxprogramming/assets/images/final/before-home.jpg
+- 수정 후 화면: https://ss-s-lab.github.io/uiuxprogramming/assets/images/final/after-home.jpg
+- 수정 내용 확인: https://github.com/ss-s-lab/uiuxprogramming/compare/dd9e591650e5c2ce5d8b2790ab2db137b2d94ea2...1b5e0747dafe061c5e09a90bda09a9a170cb136c
+
+4. 마지막으로 확인한 내용
+- 2026년 12월 13일 시작한 최종 기능 점검에서 배포 페이지를 Chrome으로 열었습니다. PC는 1363×936, 좁은 화면은 같은 배포 페이지를 390×780 크기로 표시해 확인했습니다. 좁은 화면 점검은 실제 휴대전화가 아닌 브라우저의 390px 표시 영역을 사용했습니다.
+- PC에서 독일, 학교 조사 체크, 입학일 2028-09-01, 쾰른대학교 컴퓨터공학, 석사, IELTS를 입력했습니다. 확인 화면에 모든 값과 준비 상태가 표시됐고, 저장 후 목록과 상세 정보에서도 같은 내용을 확인했습니다.
+- 390px 화면에서도 처음부터 입력하고 저장한 뒤 상세 정보를 펼쳤습니다. 입력칸과 버튼이 가로로 잘리거나 겹치지 않았고 가로 넘침 없이 사용할 수 있었습니다.
+- 국가를 비우거나 과거 입학일을 넣었을 때 오류와 수정 방법이 표시됐고, 값을 고친 뒤 저장했습니다. 작성·확인 단계에서 새로고침하면 내용과 단계가 복구됐습니다. ‘처음부터 입력하기’ 후에는 이전 초안이 다시 나타나지 않았고, 최종 저장 후에는 저장 목록이 유지됐습니다.
+- 저장 실패용 주소에서 실패 안내와 입력 유지·재시도 버튼을 확인했습니다. 같은 탭에서 실패 조건을 뺀 일반 주소로 돌아와 복구된 내용으로 저장했습니다.
+- Tab·Shift+Tab으로 이동하고 Enter로 확인·저장할 수 있었습니다. 초점에는 진한 테두리가 보였으며, 모바일 메뉴는 Esc로 닫힌 뒤 메뉴 버튼에 초점이 돌아왔습니다. 메뉴 이동, 뒤로 가기, 필터, 상세 정보와 기존 플랜 수정도 확인했습니다.
+- 참여자 재테스트: 기말 수정본으로 추가 진행하지 않았습니다. 13주차 P01의 관찰·응답은 README에 보관하고, 이번 결과는 브라우저 기능 점검으로 구분했습니다.
+- 남은 문제와 확인하지 못한 항목: 작성 내용을 한곳에 모아 모바일의 세로 스크롤이 길어졌습니다. 데이터는 해당 브라우저에 저장되므로 기기 간 동기화가 되지 않습니다. 최종 수정본의 실제 iPhone·Safari 재점검은 하지 않았습니다. 이메일 소식 신청은 실제 메일 발송이 아닌 화면 동작만 구현했습니다.
+
+5. 함께 낼 자료
+- 최종 점검표: https://github.com/ss-s-lab/uiuxprogramming/blob/master/docs/final-checklist.md
+- 대표 화면: https://ss-s-lab.github.io/uiuxprogramming/assets/images/week14/after-review.jpg
+- 390px 저장 결과: https://ss-s-lab.github.io/uiuxprogramming/assets/images/final/after-mobile-saved.jpg
+- 이미지·아이콘 등 사용 자료 출처: 서비스 소개 이미지(service.png)는 ChatGPT로 생성했습니다. 사용자 테스트 사진(user-test.png)은 P01의 촬영·공개 동의를 받아 직접 촬영했습니다. 글꼴은 Google Fonts의 Noto Sans KR을 사용했습니다. 코드 개선과 점검, 보고서 작성에도 ChatGPT의 도움을 받았습니다.
