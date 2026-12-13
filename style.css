@@ -527,6 +527,11 @@ button:active{
   border-color: #2f63b7;
 }
 
+.goal-filter:hover{
+  color: #ffffff;
+  background-color: #244f94;
+}
+
 #goal-count{
   font-weight: 700;
 }
