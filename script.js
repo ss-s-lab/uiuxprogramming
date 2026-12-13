@@ -378,6 +378,7 @@ let calculatedDaysLeft = null;
 function resetDeadlinePlanner() {
 
     admissionDateInput.value = "";
+    admissionDateInput.removeAttribute("aria-invalid");
 
     deadlineError.textContent = "";
 

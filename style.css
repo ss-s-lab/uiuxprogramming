@@ -224,7 +224,8 @@ button{
 }
 
 input,
-button{
+button,
+select{
   font: inherit;
 }
 
@@ -543,10 +544,13 @@ button:active{
 
 #goal-list{
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 .goal-card{
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 20px;
   border: 1px solid #d8e2ef;
   border-radius: 12px;
@@ -961,6 +965,11 @@ input[type="radio"]{
 
 
 /* 한 화면 입력과 확인·저장 */
+.plan-step{
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .plan-field-group{
   margin: 24px 0;
 }
